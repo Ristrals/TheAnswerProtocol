@@ -1,0 +1,153 @@
+world:
+  start_loocation: "start"
+  respawn_location: "start"
+
+  locations:
+    start:
+      name: "start"
+      description: ""
+      safe: true
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+    room2:
+      name: "room2"
+      description: ""
+      exits:
+        # example
+        north: "room1"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room3:
+      name: "room1"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room4"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room4:
+      name: "room1"
+      description: ""
+      exits:
+        # example
+        north: "room4"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room5:
+      name: "room5"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room6:
+      name: "room6"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room7:
+      name: "room7"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room8:
+      name: "room1"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+
+items:
+  item1:
+    name: "Frothy Ale"
+    description: ""
+    obtainable: true
+  item2:
+    name: "Frothy Ale"
+    description: ""
+    obtainable: true
+  item3:
+    name: "Frothy Ale"
+    description: ""
+    obtainable: true
+  item4:
+    name: "Frothy Ale"
+    description: ""
+    obtainable: true
+
+npcs:
+  captain:
+    name: ""
+    description: ""
+    dialogue: ["Stay safe, traveler.", "The roads can be dangerous."]
+    stats:
+      hp: 20
+  merchant:
+    name: ""
+    description: ""
+    dialogue: [""]
+    stats:
+      hp: 15
+  final_boss:
+    name: ""
+    description:
+    dialogue: ["Stay safe, traveler.", "The roads can be dangerous."]
+    stats:
+      hp: 20
+
+quests:
+  quest1:
+    name: ""
+    description: ""
+    giver: ""
+    objectives:
+      - type: "collect"
+        target: "item1"
+        quantity: 1
+    rewards:
+      items: ["item3"]
+  quest2:
+    name: ""
+    description: ""
+    giver: "captain"
+    objectives:
+      - type: "defeat"
+        target: "final_boss"
+        quantity: 1
+    rewards:
+      items: ["item100"]
