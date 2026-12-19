@@ -271,7 +271,7 @@ classes:
       attack: 20
       defense: 5
       speed: 18
-      starting_items: []
+    starting_items: []
 
   bard:
     name: "Qinglian"
@@ -289,6 +289,7 @@ classes:
       - curious
       - imaginative
       - outspoken
+      - generous
       - unconventional
     specialities:
       - poetry
@@ -301,4 +302,4 @@ classes:
       attack: 10
       defense: 8
       speed: 12
-      starting_items: []
+    starting_items: []
