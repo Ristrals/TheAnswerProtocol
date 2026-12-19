@@ -1,0 +1,304 @@
+world:
+  start_loocation: "start"
+  respawn_location: "start"
+
+  locations:
+    start:
+      name: "start"
+      description: ""
+      safe: true
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+    room2:
+      name: "room2"
+      description: ""
+      exits:
+        # example
+        north: "room1"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room3:
+      name: "room1"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room4"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room4:
+      name: "room1"
+      description: ""
+      exits:
+        # example
+        north: "room4"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room5:
+      name: "room5"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room6:
+      name: "room6"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room7:
+      name: "room7"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+    room8:
+      name: "room1"
+      description: ""
+      exits:
+        # example
+        north: "room2"
+        east: "room3"
+      spawns:
+        - npc_type: "npc1"
+          count: 1
+      items: ["ale"]
+
+items:
+  moonstring:
+    name: "Moonstring"
+    type: "weapon"
+    subtype: "lyre"
+    description: >-
+      An ancient enchanted lyre whose silver strings
+      transform poetry and music into powerful magic.
+    obtainable: true
+    usable_by:
+      - bard
+    stats:
+      attack_bonus: 5
+      defense_bonus: 0
+
+  frostwhisper:
+    name: "frostwhisper"
+    type: "weapon"
+    subtype: "longbow"
+    description: >-
+      Crafted from the ancient silverwood of the
+      Northern Territories, Frostwhisper is a bow
+      of remarkable precision and silent power.
+      Its arrows fly as quietly as falling snow.
+      In the hands of a patient and observant archer,
+      even the slightest weakness becomes an opportunity.
+    obtainable: true
+    usable_by:
+      - archer
+    stats:
+      attack_bonus: 8
+      defense_bonus: 0
+
+  masterstroke:
+    name: "Masterstroke"
+    type: "weapon"
+    subtype: "longsword"
+    description: >-
+      Forged with the dedication of a master craftsman
+      and engraved with the precision of an artist,
+      Masterstroke is a perfect balance of beauty
+      and strength. Every detail reflects countless
+      hours of patient work. Each swing of its blade
+      is like a deliberate stroke of a painter's brush,
+      transforming the art of combat into a masterpiece.
+    obtainable: true
+    usable_by:
+      - fighter
+    stats:
+      attack_bonus: 6
+      defense_bonus: 3
+
+  stillguard:
+    name: "stillguard"
+    type: "armor"
+    subtype: "shield"
+    description: >-
+      A finely forged steel shield engraved with
+      delicate patterns drawn by Kevin himself.
+      Behind its understated beauty lies remarkable
+      strength, shaped by patience and perseverance.
+      Stillguard bears no extravagant ornament,
+      for its purpose is simple: to stand firm
+      when all else falls.
+    obtainable: true
+    usable_by:
+      - fighter
+    stats:
+      attack_bonus: 0
+      defense_bonus: 5
+
+npcs:
+  captain:
+    name: ""
+    description: ""
+    dialogue: ["Stay safe, traveler.", "The roads can be dangerous."]
+    stats:
+      hp: 20
+  merchant:
+    name: ""
+    description: ""
+    dialogue: [""]
+    stats:
+      hp: 15
+  final_boss:
+    name: ""
+    description:
+    dialogue: ["Stay safe, traveler.", "The roads can be dangerous."]
+    stats:
+      hp: 20
+
+quests:
+  quest1:
+    name: ""
+    description: ""
+    giver: ""
+    objectives:
+      - type: "collect"
+        target: "item1"
+        quantity: 1
+    rewards:
+      items: ["item3"]
+  quest2:
+    name: ""
+    description: ""
+    giver: "captain"
+    objectives:
+      - type: "defeat"
+        target: "final_boss"
+        quantity: 1
+    rewards:
+      items: ["item100"]
+
+classes:
+  fighter:
+    name: "Kevin de Valmont"
+    title: "The Iron Artisan"
+    origin: "The Western Kingdom"
+    description: >-
+      An artist and swordsman from the Western Kingdom,
+      Kevin approaches battle with the precision of
+      a painter and the patience of a master craftsman.
+      Through dedication and countless hours of practice,
+      he has refined every movement of his blade.
+      His sketchbook is filled with landscapes, forgotten
+      ruins and carefully studied battle formations.
+      Dependable and creative, he never leaves a task
+      unfinished and stands as a shield for his companions.
+      To him, mastery is an art forged through perseverance.
+    personality:
+      - reliable
+      - patient
+      - meticulous
+      - creative
+      - persevering
+    specialities:
+      - swordsmanship
+      - drawing
+      - craftsmanship
+      - defensive tactics
+      - strategic planning
+    signature_weapon: "masterstroke"
+    stats:
+      hp: 100
+      attack: 15
+      defense: 20
+      speed: 6
+      starting_items: []
+
+  archer:
+    name: "Vera Morozova"
+    title: "The Silent Arrow"
+    origin: "The Northern Territories"
+    description: >-
+      Born among the ancient forests of the Northern
+      Territories, Vera is a quiet and exceptionally
+      skilled archer. She observes more than she speaks,
+      learns from every encounter and adapts to challenges
+      with remarkable speed. She seeks neither glory nor
+      recognition, letting the precision of her arrows
+      speak for her. Every challenge makes her stronger,
+      and every mistake becomes a lesson.
+    personality:
+      - reserved
+      - observant
+      - modest
+      - disciplined
+    specialities:
+      - archery
+      - precision
+      - rapid learning
+      - tactical observation
+      - adaptability
+    signature_weapon: "frostwhisper"
+    stats:
+      hp: 100
+      attack: 20
+      defense: 5
+      speed: 18
+      starting_items: []
+
+  bard:
+    name: "Qinglian"
+    title: "The Moonlit Poet"
+    origin: "The Eastern Kingdom"
+    description: >-
+      A wandering poet from the Eastern Kingdom,
+      Qinglian travels with an ancient lyre,
+      a flask of wine and an endless curiosity
+      for the unknown. Her verses inspire allies,
+      unsettle enemies and uncover forgotten
+      secrets. She believes that every journey
+      deserves a story, and every story a song.
+    peronality:
+      - curious
+      - imaginative
+      - outspoken
+      - unconventional
+    specialities:
+      - poetry
+      - music
+      - persuasion
+      - inspiration
+    signature_weapon: "moonstring"
+    stats:
+      hp: 100
+      attack: 10
+      defense: 8
+      speed: 12
+      starting_items: []
