@@ -9,5 +9,9 @@ type Stats struct {
 
 type ItemStats struct {
 	AttackBonus  int `yaml:"attack_bonus"`
-	DefenseBonus int `yaml:"Defense_bonus"`
+	DefenseBonus int `yaml:"defense_bonus"`
+}
+
+type NPCStats struct{
+	HP      int `yaml:"hp"`
 }

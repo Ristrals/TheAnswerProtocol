@@ -1,5 +1,5 @@
 world:
-  start_loocation: "start"
+  start_location: "start"
   respawn_location: "start"
 
   locations:
