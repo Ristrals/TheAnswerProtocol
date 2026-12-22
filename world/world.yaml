@@ -1,96 +1,191 @@
 world:
-  start_location: "start"
-  respawn_location: "start"
+  start_location: "tavern"
+  respawn_location: "tavern"
 
   locations:
-    start:
-      name: "start"
-      description: ""
+    cellar:
+      name: "Wine Cellar"
+      description: >-
+        Rows of oak barrels and dusty wine bottles
+        line the ancient stone walls.
+
+        Two empty bottles stand side by side
+        on a small wooden shelf.
+
+        The first, a Saint-Amour, bears a handwritten
+        inscription: "To our first anniversary. Lucien."
+
+        The second, a Chambolle-Musigny Premier Cru
+        Les Amoureuses, is decorated with a faded
+        ribbon and a note:
+        "To our wedding, and to all the years ahead.
+        Lucien & Élise"
+
+        Beside them rests a carefully preserved,
+        unopened bottle of an exceptional vintage.
+        Its handwritten label reads:
+        "For all the years we still have ahead of us.
+        Yours forever, Élise."
       safe: true
       exits:
-        # example
-        north: "room2"
-        east: "room3"
-      spawns:
-        - npc_type: "npc1"
-          count: 1
-    room2:
-      name: "room2"
-      description: ""
+        south: "tavern"
+      spawns: []
+      items: ["last_vintage"]
+
+    tavern:
+      name: "Tavern"
+      description: >-
+        A warm fire crackles in the hearth
+        while heavy rain lashes against the windows.
+        The comforting scent of freshly baked bread
+        and simmering stew fills the room.
+
+        Two plates are neatly arranged on a small
+        table beside the fireplace.
+        Neither has been touched.
+
+        An old clock hangs above the counter,
+        its hands motionless at seven.
+
+        Behind the counter stands an old wooden
+        chair facing the entrance, as though
+        someone has been waiting there for hours.
+      safe: true
       exits:
-        # example
-        north: "room1"
-        east: "room3"
+        north: "cellar"
+        east: "office"
+        west: "garden"
       spawns:
-        - npc_type: "npc1"
+        - npc_type: "innkeeper"
           count: 1
-      items: ["ale"]
-    room3:
-      name: "room1"
-      description: ""
+      items: []
+
+    office:
+      name: "Courier's Office"
+      description: >-
+        Undelivered letters and scattered papers
+        cover an old wooden desk.
+
+        A map hangs on the wall, marked with
+        several delivery routes through the village
+        and the surrounding mountains.
+
+        An open logbook rests beside a dried inkpot.
+        Its final entry remains unfinished.
+
+        Everything seems to have been left in a hurry.
+      safe: true
       exits:
-        # example
-        north: "room2"
-        east: "room4"
-      spawns:
-        - npc_type: "npc1"
-          count: 1
-      items: ["ale"]
-    room4:
-      name: "room1"
-      description: ""
+        west: "tavern"
+        south: "village"
+      spawns: []
+      items: ["frostwhisper", "logbook"]
+
+    village:
+      name: "Abandoned Village"
+      description: >-
+        Heavy rain falls upon deserted cobblestone
+        streets. The houses stand silent, their
+        doors locked and windows shuttered.
+
+        Abandoned market stalls slowly decay
+        beneath the relentless rain.
+
+        Strange footsteps echo through the streets,
+        breaking the unnatural silence.
+      safe: false
       exits:
-        # example
-        north: "room4"
-        east: "room3"
+        north: "office"
+        south: "mountain_trail"
       spawns:
-        - npc_type: "npc1"
+        - npc_type: "hollow_villager"
           count: 1
-      items: ["ale"]
-    room5:
-      name: "room5"
-      description: ""
+      items: ["masterstroke", "stillguard"]
+
+    mountain_trail:
+      name: "Mountain Trail"
+      description: >-
+        A narrow mountain trail winds through
+        the darkness beneath the relentless rain.
+
+        Fallen trees and loose rocks obstruct
+        the muddy path. Deep scars in the hillside
+        reveal the destructive force of a recent
+        landslide.
+
+        Footprints disappear into the mud
+        further along the trail.
+      safe: false
       exits:
-        # example
-        north: "room2"
-        east: "room3"
+        north: "village"
+        west: "road"
       spawns:
-        - npc_type: "npc1"
-          count: 1
-      items: ["ale"]
-    room6:
-      name: "room6"
-      description: ""
+        - npc_type: "mud_wraith"
+          count: 2
+      items: []
+
+    road:
+      name: "The Buried Road"
+      description: >-
+        The road disappears beneath a massive
+        pile of mud, shattered trees and rocks.
+        Fragments of a broken lantern lie
+        scattered among the debris.
+        The rain continues to fall, as though
+        the night of the disaster has never ended.
+        A faint voice echoes through the darkness:
+        "I must get home..."
+      safe: false
       exits:
-        # example
-        north: "room2"
-        east: "room3"
+        north: "hall"
+        east: "mountain_trail"
+        west: "garden"
       spawns:
-        - npc_type: "npc1"
+        - npc_type: "lost_courier"
           count: 1
-      items: ["ale"]
-    room7:
-      name: "room7"
-      description: ""
+      items: []
+
+    hall:
+      name: "Hall of Shadows"
+      description: >-
+        A vast, dark hall stretches into silence.
+        Shadows cling to its cold stone walls.
+
+        At the centre stands a familiar wooden
+        table, set for two.
+
+        An old clock hangs above the table.
+        Its hands remain motionless at seven.
+
+        Not a single candle is burning.
+      safe: false
       exits:
-        # example
-        north: "room2"
-        east: "room3"
-      spawns:
-        - npc_type: "npc1"
-          count: 1
-      items: ["ale"]
-    room8:
-      name: "room1"
-      description: ""
+        south: "road"
+      spawns: []
+      items: []
+
+    garden:
+      name: "Forgotten Garden"
+      description: >-
+        Wild roses and tangled ivy cover
+        the remains of a once beautiful garden.
+
+        An ancient oak stands beside a stone bench,
+        sheltering it from the relentless rain.
+
+        Two initials, L and E, are carved
+        into its weathered trunk.
+
+        Despite the storm, the garden
+        feels strangely peaceful.
+      safe: true
       exits:
-        # example
-        north: "room2"
-        east: "room3"
+        east: "tavern"
+        south: "road"
       spawns:
-        - npc_type: "npc1"
+        - npc_type: "ancient_tree"
           count: 1
-      items: ["ale"]
+      items: ["old_love_letter"]
 
 items:
   moonstring:
@@ -108,7 +203,7 @@ items:
       defense_bonus: 0
 
   frostwhisper:
-    name: "frostwhisper"
+    name: "Frostwhisper"
     type: "weapon"
     subtype: "longbow"
     description: >-
@@ -145,7 +240,7 @@ items:
       defense_bonus: 3
 
   stillguard:
-    name: "stillguard"
+    name: "Stillguard"
     type: "armor"
     subtype: "shield"
     description: >-
@@ -163,47 +258,293 @@ items:
       attack_bonus: 0
       defense_bonus: 5
 
+  last_vintage:
+    name: "The Last Vintage"
+    type: "consumable"
+    subtype: "wine"
+    description: >-
+      An exceptional vintage carefully preserved
+      by Lucien and Élise for a special occasion
+      that never came.
+    obtainable: true
+    usable_by:
+      - bard
+      - archer
+      - fighter
+    stats:
+      attack_bonus: 0
+      defense_bonus: 0
+
+  logbook:
+    name: "Courier's Logbook"
+    type: "quest"
+    subtype: "document"
+    description: >-
+      The final entry reads:
+      Heavy rain since dawn.
+      One final delivery beyond the mountains.
+      If I take the old mountain trail,
+      I should be home before seven.
+      Élise is waiting for me.
+    obtainable: true
+    usable_by:
+      - bard
+      - archer
+      - fighter
+    stats:
+        attack_bonus: 0
+        defense_bonus: 0
+
+  satchel:
+    name: "Courier's Satchel"
+    type: "quest"
+    subtype: "personal_belonging"
+    description: >-
+      A damaged leather satchel covered in mud.
+
+      The letters inside have been destroyed
+      by the rain, but a small embroidered name
+      remains visible beneath the flap: "Lucien."
+      Beside it, a tiny heart has been carefully stitched
+      in red thread.
+    obtainable: true
+    usable_by:
+      - bard
+      - archer
+      - fighter
+    stats:
+      attack_bonus: 0
+      defense_bonus: 0
+
+  last_letter:
+    name: "The Last Letter"
+    type: "quest"
+    subtype: "document"
+    description: |-
+      My dearest Élise,
+
+      I promised to be home before seven.
+      Forgive me for breaking that promise.
+      If I cannot find my way back to you,
+      please do not spend your life waiting for me.
+      Thank you for every evening we shared,
+      every glass of wine, and every moment
+      of happiness.
+      One last thing, my love:
+      Please do not let your dinner grow cold.
+
+      Forever yours,
+      Lucien
+    obtainable: true
+    usable_by:
+      - bard
+      - archer
+      - fighter
+    stats:
+      attack_bonus: 0
+      defense_bonus: 0
+
+  old_love_letter:
+    name: "Old Love Letter"
+    type: "lore"
+    subtype: "document"
+    description: |-
+      My dearest Élise,
+
+      No matter how far the road takes me,
+      I will always find my way back to you.
+
+      Wherever you are, my home is with you.
+
+      Forever yours,
+      Lucien
+    obtainable: true
+    usable_by:
+      - bard
+      - archer
+      - fighter
+    stats:
+      attack_bonus: 0
+      defense_bonus: 0
+
 npcs:
-  captain:
-    name: ""
-    description: ""
-    dialogue: ["Stay safe, traveler.", "The roads can be dangerous."]
+  innkeeper:
+    name: "Élise"
+    description: >-
+         A kind but visibly worried woman
+          who runs the village tavern.
+          She keeps glancing towards the door,
+          waiting for her husband to return.
+    dialogue:
+      - |-
+        Welcome, travellers.
+        Come in and warm yourselves by the fire.
+
+        My name is Élise. My husband, Lucien,
+        is a courier. He should have returned
+        hours ago, but with this terrible rain,
+        I'm beginning to worry.
+
+        Would you help me find him?
+
+        Please be careful.
+        And if you see Lucien,
+        tell him that dinner is waiting.
     stats:
-      hp: 20
-  merchant:
-    name: ""
-    description: ""
-    dialogue: [""]
+      hp: 100
+
+  lost_courier:
+    name: "Lucien, the Lost Courier"
+    description: >-
+      A ghostly figure wearing a torn,
+      mud-covered travelling cloak.
+      His pale eyes are filled with desperation.
+      He seems determined to continue a journey
+      that can never be completed.
+    hostile: true
+    dialogue:
+       - >-
+        Élise is waiting for me.
+        I promised I would be home before seven.
+        Please, let me through!
     stats:
-      hp: 15
-  final_boss:
-    name: ""
-    description:
-    dialogue: ["Stay safe, traveler.", "The roads can be dangerous."]
+      hp: 150
+      attack: 18
+      defense: 8
+      speed: 10
+    drops: ["last_letter"]
+
+  grieving_widow:
+    name: "Élise, the Grieving Widow"
+    description: >-
+      A distorted figure surrounded by
+      restless shadows.
+
+      Her face is filled with sorrow,
+      and Lucien's letter trembles
+      between her hands.
+    hostile: true
+    dialogue:
+      - |-
+        Leave me alone!
+
+        If I keep waiting,
+        he will come home.
+
+        I cannot lose him!
     stats:
-      hp: 20
+      hp: 200
+      attack: 25
+      defense: 12
+      speed: 10
+    drops: []
+
+  hollow_villager:
+    name: "Hollow Villager"
+    description: >-
+      A pale figure with empty eyes and
+      lifeless movements.
+      It wanders through the village,
+      repeating the gestures of a forgotten life.
+    hostile: true
+    dialogue: []
+    stats:
+      hp: 40
+      attack: 8
+      defense: 3
+      speed: 5
+    drops: ["moonstring"]
+
+  mud_wraith:
+    name: "Mud Wraith"
+    description: >-
+      A twisted creature formed from mud,
+      broken roots and fragments of stone.
+      Its shapeless body constantly shifts
+      beneath the falling rain.
+    hostile: true
+    dialogue: []
+    stats:
+      hp: 60
+      attack: 12
+      defense: 5
+      speed: 4
+    drops: ["satchel"]
+
+  ancient_tree:
+    name: "The Ancient Tree"
+    description: >-
+      A centuries-old oak whose weathered bark
+      seems to form a gentle, solemn face.
+    hostile: false
+    dialogue:
+      - |-
+        I remember them when they were young.
+
+        Lucien used to leave letters for Élise
+        beneath my branches. She would come
+        here every evening to read them.
+
+        They carved their initials into my bark
+        on the day they promised to marry.
+
+        Seasons passed, but they never forgot
+        this little garden.
+
+        Now, even the seasons seem to have
+        forgotten us.
+    stats:
+      hp: 100
+      attack: 0
+      defense: 0
+      speed: 0
+    drops: []
 
 quests:
-  quest1:
-    name: ""
-    description: ""
-    giver: ""
-    objectives:
-      - type: "collect"
-        target: "item1"
-        quantity: 1
-    rewards:
-      items: ["item3"]
-  quest2:
-    name: ""
-    description: ""
-    giver: "captain"
+  find_lucien:
+    name: "The Missing Courier"
+    description: "Find Élise's missing husband, Lucien."
+    giver: "innkeeper"
     objectives:
       - type: "defeat"
-        target: "final_boss"
+        target: "lost_courier"
         quantity: 1
     rewards:
-      items: ["item100"]
+      items: []
+  final_farewell:
+    name: "The Final Farewell"
+    description: >-
+      Deliver Lucien's last letter to Élise
+      and help the couple say goodbye.
+    giver: "lost_courier"
+    objectives:
+      - type: "deliver"
+        target: "last_letter"
+        quantity: 1
+      - type: "defeat"
+        target: "grieving_widow"
+        quantity: 1
+    rewards:
+      items: []
+      event: "ending"
+
+events:
+  ending:
+    name: "The Final Farewell"
+    description: |-
+      The shadows slowly fade.
+      A familiar figure appears beside the table.
+      "Élise, my love. I'm home."
+      For the first time, the hands of the clock
+      begin to move.
+      The couple shares one final dinner.
+      As Lucien rises, Élise takes his hand.
+      "Goodbye, my love."
+      Outside, the rain finally stops.
+      The first light of dawn breaks through
+      the windows.
+      The road home is open once more.
+    end_game: true
 
 classes:
   fighter:
@@ -285,7 +626,7 @@ classes:
       unsettle enemies and uncover forgotten
       secrets. She believes that every journey
       deserves a story, and every story a song.
-    peronality:
+    personality:
       - curious
       - imaginative
       - outspoken
