@@ -526,7 +526,7 @@ quests:
         quantity: 1
     rewards:
       items: []
-      event: "ending"
+      events: ["ending"]
 
 events:
   ending:
