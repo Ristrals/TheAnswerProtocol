@@ -8,3 +8,11 @@ type NPC struct {
 	Stats       Stats    `yaml:"stats"`
 	Drops       []string `yaml:"drops"`
 }
+
+type NPCState struct {
+	ID       string
+	NpcType  string
+	Stats    Stats
+	MaxHP    int
+	Defeated bool
+}

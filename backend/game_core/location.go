@@ -13,3 +13,9 @@ type Spawn struct {
 	NpcType string `yaml:"npc_type"`
 	Count   int    `yaml:"count"`
 }
+
+type LocationState struct {
+	ID    string
+	Items []string
+	NPCs  map[string]*NPCState
+}
