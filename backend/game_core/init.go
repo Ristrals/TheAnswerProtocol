@@ -10,6 +10,13 @@ func NewGame(world *WorldData) (*GameState, error) {
 	var game GameState
 	game.World = world
 	game.Players = make(map[string]*Player)
+	game.initializeLocations()
+
+	err := game.initializeNPCs()
+	if err != nil {
+		return nil, err
+	}
+
 	return &game, nil
 }
 
@@ -48,4 +55,40 @@ func (game *GameState) CreatePlayer(
 
 	game.Players[id] = &player
 	return &player, nil
+}
+
+func (game *GameState) initializeLocations() {
+	game.Locations = make(map[string]*LocationState)
+
+	for locationID, location := range game.World.World.Locations {
+		var state LocationState
+		state.ID = locationID
+		state.Items = make([]string, len(location.Items))
+		copy(state.Items, location.Items)
+		state.NPCs = make(map[string]*NPCState)
+		game.Locations[locationID] = &state
+	}
+}
+
+func (game *GameState) initializeNPCs() error {
+	for locationID, location := range game.World.World.Locations {
+		for _, spawn := range location.Spawns {
+			template, ok := game.World.Npcs[spawn.NpcType]
+			if !ok {
+				return fmt.Errorf("NPC type %s doesn't exist", spawn.NpcType)
+			}
+			for i := 0; i < spawn.Count; i++ {
+				var npc NPCState
+
+				npc.ID = fmt.Sprintf("%s_%s_%d", locationID, spawn.NpcType, i+1)
+				npc.NpcType = spawn.NpcType
+				npc.Stats = template.Stats
+				npc.MaxHP = template.Stats.HP
+				npc.Defeated = false
+
+				game.Locations[locationID].NPCs[npc.ID] = &npc
+			}
+		}
+	}
+	return nil
 }
